@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EcoFuturo: educação ambiental, tecnologias sustentáveis e quiz interativo.">
+  <meta name="theme-color" content="#0b6b4f">
+  <title>EcoFuturo | Tecnologia e Sustentabilidade</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <script>
+    try {
+      const savedTheme = localStorage.getItem("ecofuturo-theme");
+      if (savedTheme === "dark") {
+        document.documentElement.dataset.theme = "dark";
+      }
+    } catch (error) {
+      console.warn("Não foi possível carregar o tema salvo.", error);
+    }
+  </script>
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="header" id="topo">
+    <div class="container nav-wrapper">
+      <a class="brand" href="#inicio" aria-label="EcoFuturo - Página inicial">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" role="img">
+            <path d="M49.7 9.4C34.5 9.8 20.1 16.9 13.4 29.8c-5.3 10.2-2.5 20.7-2.5 20.7s10.4 3 20.6-2.3C44.7 41.3 51.6 26.5 52 11.4c0-1.1-.9-2-2.3-2z"/>
+            <path class="brand-vein" d="M15.1 47.8c8.4-11.3 18.1-19.7 29.2-25.2"/>
+          </svg>
+        </span>
+        <span>
+          <strong>EcoFuturo</strong>
+          <small>Tecnologia sustentável</small>
+        </span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
+        <a href="#inicio">Início</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#curiosidades">Curiosidades</a>
+        <a href="#dicas">Dicas</a>
+        <a href="#tecnologias">Tecnologias</a>
+        <button
+          class="theme-toggle"
+          id="theme-toggle"
+          type="button"
+          aria-pressed="false"
+          aria-label="Ativar modo noturno"
+        >
+          <span id="theme-icon" aria-hidden="true">🌙</span>
+          <span id="theme-text">Modo noturno</span>
+        </button>
+        <a class="nav-cta" href="#jogo">Jogar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- PÁGINA INICIAL -->
+    <section class="hero" id="inicio">
+      <div class="hero-orb hero-orb-one"></div>
+      <div class="hero-orb hero-orb-two"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <span class="eyebrow"><span>●</span> Educação ambiental que gera ação</span>
+          <h1>Pequenas escolhas.<br><em>Um grande futuro.</em></h1>
+          <p>
+            O <strong>EcoFuturo</strong> une informação, tecnologia e desafios interativos
+            para mostrar que cada pessoa pode participar da construção de um planeta mais limpo,
+            inteligente e sustentável.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#jogo">
+              Iniciar o jogo
+              <span aria-hidden="true">→</span>
+            </a>
+            <a class="btn btn-secondary" href="#sobre">Conhecer o projeto</a>
+          </div>
+
+          <div class="hero-proof" aria-label="Destaques do projeto">
+            <div>
+              <strong>20</strong>
+              <span>perguntas no quiz</span>
+            </div>
+            <div>
+              <strong>15+</strong>
+              <span>dicas sustentáveis</span>
+            </div>
+            <div>
+              <strong>8</strong>
+              <span>tecnologias explicadas</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" aria-label="Ilustração de uma cidade sustentável">
+          <div class="visual-card">
+            <div class="visual-status">
+              <span><i></i> Ecossistema conectado</span>
+              <strong>94%</strong>
+            </div>
+
+            <svg class="eco-city" viewBox="0 0 620 500" role="img" aria-labelledby="cityTitle cityDesc">
+              <title id="cityTitle">Cidade sustentável e conectada</title>
+              <desc id="cityDesc">Ilustração com árvores, prédios verdes, turbinas eólicas, painéis solares e mobilidade elétrica.</desc>
+              <defs>
+                <linearGradient id="sky" x1="0" x2="1">
+                  <stop offset="0%" stop-color="#dff7ec"/>
+                  <stop offset="100%" stop-color="#f6efe0"/>
+                </linearGradient>
+                <linearGradient id="hill" x1="0" x2="1">
+                  <stop offset="0%" stop-color="#65b883"/>
+                  <stop offset="100%" stop-color="#278b68"/>
+                </linearGradient>
+              </defs>
+
+              <rect width="620" height="500" rx="36" fill="url(#sky)"/>
+              <circle cx="500" cy="95" r="45" fill="#ffd77b"/>
+              <path d="M0 350 Q130 255 250 350 T500 340 T620 325 V500 H0Z" fill="#9ed6ad"/>
+              <path d="M0 395 Q150 305 310 395 T620 365 V500 H0Z" fill="url(#hill)"/>
+
+              <g opacity=".85" fill="#fff">
+                <ellipse cx="110" cy="90" rx="55" ry="18"/>
+                <ellipse cx="160" cy="95" rx="40" ry="14"/>
+                <ellipse cx="365" cy="70" rx="60" ry="18"/>
+              </g>
+
+              <g transform="translate(65 190)">
+                <rect x="0" y="80" width="92" height="170" rx="8" fill="#f9faf7"/>
+                <rect x="12" y="55" width="68" height="30" rx="4" fill="#106f52"/>
+                <g fill="#9bd8c0">
+                  <rect x="15" y="103" width="21" height="23" rx="3"/>
+                  <rect x="55" y="103" width="21" height="23" rx="3"/>
+                  <rect x="15" y="145" width="21" height="23" rx="3"/>
+                  <rect x="55" y="145" width="21" height="23" rx="3"/>
+                  <rect x="15" y="187" width="21" height="23" rx="3"/>
+                  <rect x="55" y="187" width="21" height="23" rx="3"/>
+                </g>
+              </g>
+
+              <g transform="translate(180 145)">
+                <rect x="0" y="92" width="110" height="210" rx="8" fill="#ffffff"/>
+                <rect x="10" y="60" width="90" height="42" rx="5" fill="#0e5d47"/>
+                <g fill="#c8eee0">
+                  <rect x="17" y="120" width="25" height="28" rx="3"/>
+                  <rect x="68" y="120" width="25" height="28" rx="3"/>
+                  <rect x="17" y="165" width="25" height="28" rx="3"/>
+                  <rect x="68" y="165" width="25" height="28" rx="3"/>
+                  <rect x="17" y="210" width="25" height="28" rx="3"/>
+                  <rect x="68" y="210" width="25" height="28" rx="3"/>
+                </g>
+                <path d="M-3 63h116l-15-27H14z" fill="#204e70"/>
+                <g stroke="#6ab7e8" stroke-width="3">
+                  <path d="M18 45h75M11 57h91M35 37v28M66 37v28"/>
+                </g>
+              </g>
+
+              <g transform="translate(330 205)">
+                <rect x="0" y="50" width="100" height="185" rx="8" fill="#eef6f2"/>
+                <rect x="15" y="30" width="70" height="28" rx="4" fill="#2f8d6d"/>
+                <g fill="#9bd8c0">
+                  <rect x="15" y="77" width="25" height="24" rx="3"/>
+                  <rect x="60" y="77" width="25" height="24" rx="3"/>
+                  <rect x="15" y="120" width="25" height="24" rx="3"/>
+                  <rect x="60" y="120" width="25" height="24" rx="3"/>
+                  <rect x="15" y="163" width="25" height="24" rx="3"/>
+                  <rect x="60" y="163" width="25" height="24" rx="3"/>
+                </g>
+              </g>
+
+              <g stroke="#f6faf7" stroke-width="7" stroke-linecap="round" fill="none">
+                <path d="M495 150v200"/>
+                <path d="M545 185v165"/>
+              </g>
+              <g fill="#f6faf7">
+                <circle cx="495" cy="150" r="8"/>
+                <path d="M495 150l-70-8 64-16zM495 150l31 66-45-53zM495 150l35-64-12 66z"/>
+                <circle cx="545" cy="185" r="8"/>
+                <path d="M545 185l-58-7 53-13zM545 185l26 55-37-44zM545 185l29-53-10 55z"/>
+              </g>
+
+              <g transform="translate(390 407)">
+                <rect width="105" height="40" rx="15" fill="#173e36"/>
+                <path d="M18 0h55l20 17H9z" fill="#f2c45e"/>
+                <circle cx="23" cy="42" r="12" fill="#102b27"/>
+                <circle cx="80" cy="42" r="12" fill="#102b27"/>
+                <path d="M43 12h16" stroke="#fff" stroke-width="3"/>
+              </g>
+
+              <g>
+                <circle cx="70" cy="385" r="30" fill="#165f46"/>
+                <circle cx="102" cy="400" r="24" fill="#247e59"/>
+                <rect x="82" y="398" width="10" height="52" fill="#805d3d"/>
+                <circle cx="300" cy="395" r="28" fill="#1d704f"/>
+                <rect x="295" y="400" width="10" height="50" fill="#805d3d"/>
+              </g>
+            </svg>
+
+            <div class="visual-chip chip-energy">
+              <span>☀️</span>
+              <div><strong>Energia limpa</strong><small>+32% eficiência</small></div>
+            </div>
+            <div class="visual-chip chip-air">
+              <span>🍃</span>
+              <div><strong>Qualidade do ar</strong><small>Nível excelente</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+          <path d="M0,80 C260,130 430,10 720,65 C980,115 1160,25 1440,70 L1440,120 L0,120 Z"></path>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section class="section section-light" id="sobre">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-kicker">O desafio</span>
+          <h2>Resíduos não desaparecem.<br>Eles apenas <em>mudam de lugar.</em></h2>
+          <p>
+            Nosso projeto aborda o descarte inadequado de resíduos sólidos, com foco na
+            poluição plástica e nos impactos causados ao solo, à água, ao clima e à vida.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <article class="about-illustration reveal">
+            <div class="image-label">Problema ambiental escolhido</div>
+            <svg viewBox="0 0 700 520" role="img" aria-labelledby="wasteTitle wasteDesc">
+              <title id="wasteTitle">Contraste entre poluição e recuperação ambiental</title>
+              <desc id="wasteDesc">À esquerda, resíduos em um ambiente poluído; à direita, natureza recuperada com reciclagem e tecnologia.</desc>
+              <defs>
+                <linearGradient id="badSky" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0%" stop-color="#b9c0c1"/>
+                  <stop offset="100%" stop-color="#e4d6c5"/>
+                </linearGradient>
+                <linearGradient id="goodSky" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0%" stop-color="#bfeadd"/>
+                  <stop offset="100%" stop-color="#edf7dd"/>
+                </linearGradient>
+                <clipPath id="leftHalf"><rect width="350" height="520"/></clipPath>
+                <clipPath id="rightHalf"><rect x="350" width="350" height="520"/></clipPath>
+              </defs>
+              <rect width="350" height="520" fill="url(#badSky)"/>
+              <rect x="350" width="350" height="520" fill="url(#goodSky)"/>
+              <path d="M0 355 Q150 300 350 360V520H0Z" fill="#746b5c"/>
+              <path d="M350 365 Q520 290 700 350V520H350Z" fill="#60a86f"/>
+              <path d="M320 0h60v520h-60z" fill="#fff" opacity=".18"/>
+
+              <g clip-path="url(#leftHalf)">
+                <rect x="50" y="160" width="100" height="175" fill="#777"/>
+                <path d="M65 160v-45h18v45M105 160V90h20v70" fill="#686868"/>
+                <path d="M72 112q25-45 50 0q35-35 65 10" fill="#8d9192" opacity=".7"/>
+                <g fill="#53565a">
+                  <ellipse cx="90" cy="390" rx="80" ry="25"/>
+                  <ellipse cx="235" cy="420" rx="115" ry="35"/>
+                </g>
+                <g>
+                  <path d="M65 370l32 8-8 45-32-8z" fill="#d3a14a"/>
+                  <path d="M150 387l18-30 32 18-18 30z" fill="#4f90b6"/>
+                  <path d="M242 388l38 5-5 43-38-5z" fill="#b65c54"/>
+                  <path d="M300 350q28 35 0 70q-28-35 0-70" fill="#e6e2d6"/>
+                </g>
+              </g>
+
+              <g clip-path="url(#rightHalf)">
+                <circle cx="595" cy="90" r="42" fill="#ffd573"/>
+                <path d="M350 420q150-80 350-30v130H350z" fill="#2b8b61"/>
+                <g transform="translate(430 210)">
+                  <rect x="0" y="70" width="125" height="120" rx="8" fill="#f7faf7"/>
+                  <path d="M-8 72h141l-21-42H13z" fill="#275a78"/>
+                  <path d="M15 45h95M4 62h118M35 32v42M75 32v42" stroke="#73b6dc" stroke-width="4"/>
+                  <rect x="50" y="130" width="28" height="60" fill="#addbc7"/>
+                </g>
+                <g fill="#145a40">
+                  <circle cx="405" cy="350" r="45"/>
+                  <circle cx="625" cy="330" r="55"/>
+                </g>
+                <g fill="#795a3d">
+                  <rect x="397" y="350" width="14" height="85"/>
+                  <rect x="618" y="330" width="15" height="100"/>
+                </g>
+                <g transform="translate(565 380)">
+                  <circle r="43" fill="#eef8f2"/>
+                  <path d="M0-27l15 24H7c0 13 5 21 17 27-25 3-41-10-41-32h-10z" fill="#16805a"/>
+                  <path d="M25 13L-3 14l5-8c-11-7-20-6-31 1 10-23 29-31 48-20l5-9z" fill="#2da875"/>
+                  <path d="M-24 14L-11-11l5 8c12-6 16-14 16-28 15 20 12 41-7 52l5 9z" fill="#65bf91"/>
+                </g>
+              </g>
+            </svg>
+          </article>
+
+          <div class="about-content reveal">
+            <div class="info-block">
+              <span class="info-icon">⚠️</span>
+              <div>
+                <h3>O problema ambiental</h3>
+                <p>
+                  Quando resíduos são descartados em ruas, rios, terrenos e lixões,
+                  materiais reaproveitáveis são perdidos e substâncias poluentes podem
+                  contaminar ecossistemas inteiros.
+                </p>
+              </div>
+            </div>
+
+            <div class="info-block">
+              <span class="info-icon">🌎</span>
+              <div>
+                <h3>Principais impactos</h3>
+                <p>
+                  Contaminação do solo e da água, enchentes causadas por bueiros obstruídos,
+                  emissão de gases de efeito estufa, morte de animais e riscos à saúde humana.
+                </p>
+              </div>
+            </div>
+
+            <div class="info-block">
+              <span class="info-icon">💡</span>
+              <div>
+                <h3>Como a tecnologia ajuda</h3>
+                <p>
+                  Sensores, inteligência artificial, aplicativos, coleta inteligente e
+                  rastreamento de materiais ajudam a reduzir desperdícios e melhorar a reciclagem.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card reveal">
+            <span class="stat-number" data-counter="78.2">0</span>
+            <span class="stat-unit">milhões de t/ano</span>
+            <p>de resíduos sólidos urbanos coletados no Brasil.</p>
+            <small>Fonte: SINISA 2024</small>
+          </article>
+          <article class="stat-card featured reveal">
+            <span class="stat-number" data-counter="11">0</span>
+            <span class="stat-unit">milhões de t/ano</span>
+            <p>de plástico entram nos oceanos em todo o mundo.</p>
+            <small>Fonte: ONU Meio Ambiente</small>
+          </article>
+          <article class="stat-card reveal">
+            <span class="stat-number" data-counter="2.01">0</span>
+            <span class="stat-unit">bilhões de t/ano</span>
+            <p>de resíduos sólidos municipais são gerados globalmente.</p>
+            <small>Fonte: Banco Mundial</small>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CURIOSIDADES -->
+    <section class="section section-cream" id="curiosidades">
+      <div class="container">
+        <div class="section-heading section-heading-row reveal">
+          <div>
+            <span class="section-kicker">Você sabia?</span>
+            <h2>Curiosidades que mudam<br>a forma de ver o planeta.</h2>
+          </div>
+          <p>Clique em cada card para revelar uma informação complementar.</p>
+        </div>
+
+        <div class="curiosity-grid">
+          <article class="flip-card reveal" tabindex="0">
+            <div class="flip-card-inner">
+              <div class="flip-front">
+                <span class="card-number">01</span><span class="card-icon">♻️</span>
+                <h3>Alumínio circular</h3>
+                <p>O alumínio pode ser reciclado repetidamente.</p>
+                <span class="card-action">Descobrir mais +</span>
+              </div>
+              <div class="flip-back">
+                <h3>Alumínio circular</h3>
+                <p>A reciclagem economiza grande parte da energia necessária para produzir alumínio novo a partir do minério.</p>
+                <span class="card-action">Voltar ↩</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="flip-card reveal" tabindex="0">
+            <div class="flip-card-inner">
+              <div class="flip-front">
+                <span class="card-number">02</span><span class="card-icon">🌳</span>
+                <h3>Árvores conectadas</h3>
+                <p>Sensores podem monitorar a saúde das árvores.</p>
+                <span class="card-action">Descobrir mais +</span>
+              </div>
+              <div class="flip-back">
+                <h3>Árvores conectadas</h3>
+                <p>Umidade, temperatura e crescimento podem ser acompanhados para orientar irrigação e manutenção urbana.</p>
+                <span class="card-action">Voltar ↩</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="flip-card reveal" tabindex="0">
+            <div class="flip-card-inner">
+              <div class="flip-front">
+                <span class="card-number">03</span><span class="card-icon">☀️</span>
+                <h3>Luz abundante</h3>
+                <p>A energia solar também funciona em dias nublados.</p>
+                <span class="card-action">Descobrir mais +</span>
+              </div>
+              <div class="flip-back">
+                <h3>Luz abundante</h3>
+                <p>Painéis fotovoltaicos usam a radiação solar, não apenas o calor, embora produzam menos com pouca luminosidade.</p>
+                <span class="card-action">Voltar ↩</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="flip-card reveal" tabindex="0">
+            <div class="flip-card-inner">
+              <div class="flip-front">
+                <span class="card-number">04</span><span class="card-icon">💧</span>
+                <h3>Água virtual</h3>
+                <p>Produtos também carregam água “invisível”.</p>
+                <span class="card-action">Descobrir mais +</span>
+              </div>
+              <div class="flip-back">
+                <h3>Água virtual</h3>
+                <p>É a água utilizada ao longo da produção de alimentos, roupas, aparelhos e outros bens de consumo.</p>
+                <span class="card-action">Voltar ↩</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="flip-card reveal" tabindex="0">
+            <div class="flip-card-inner">
+              <div class="flip-front">
+                <span class="card-number">05</span><span class="card-icon">🌬️</span>
+                <h3>Vento em movimento</h3>
+                <p>Turbinas transformam vento em eletricidade.</p>
+                <span class="card-action">Descobrir mais +</span>
+              </div>
+              <div class="flip-back">
+                <h3>Vento em movimento</h3>
+                <p>As pás movimentam um eixo ligado a um gerador, convertendo energia cinética em energia elétrica.</p>
+                <span class="card-action">Voltar ↩</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="flip-card reveal" tabindex="0">
+            <div class="flip-card-inner">
+              <div class="flip-front">
+                <span class="card-number">06</span><span class="card-icon">🐝</span>
+                <h3>Polinizadores</h3>
+                <p>Abelhas ajudam a manter a diversidade de alimentos.</p>
+                <span class="card-action">Descobrir mais +</span>
+              </div>
+              <div class="flip-back">
+                <h3>Polinizadores</h3>
+                <p>Ao transportar pólen entre flores, elas colaboram para a reprodução de muitas plantas e culturas agrícolas.</p>
+                <span class="card-action">Voltar ↩</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="flip-card reveal" tabindex="0">
+            <div class="flip-card-inner">
+              <div class="flip-front">
+                <span class="card-number">07</span><span class="card-icon">📱</span>
+                <h3>Celular reciclável</h3>
+                <p>Eletrônicos contêm materiais valiosos.</p>
+                <span class="card-action">Descobrir mais +</span>
+              </div>
+              <div class="flip-back">
+                <h3>Celular reciclável</h3>
+                <p>Metais, vidro e plástico podem ser recuperados, mas o aparelho precisa chegar a um ponto de coleta adequado.</p>
+                <span class="card-action">Voltar ↩</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="flip-card reveal" tabindex="0">
+            <div class="flip-card-inner">
+              <div class="flip-front">
+                <span class="card-number">08</span><span class="card-icon">🍌</span>
+                <h3>Resíduo vira adubo</h3>
+                <p>Cascas e restos vegetais podem ser compostados.</p>
+                <span class="card-action">Descobrir mais +</span>
+              </div>
+              <div class="flip-back">
+                <h3>Resíduo vira adubo</h3>
+                <p>Na compostagem, microrganismos transformam matéria orgânica em um composto rico para o solo.</p>
+                <span class="card-action">Voltar ↩</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="flip-card reveal" tabindex="0">
+            <div class="flip-card-inner">
+              <div class="flip-front">
+                <span class="card-number">09</span><span class="card-icon">🏙️</span>
+                <h3>Cidades responsivas</h3>
+                <p>Semáforos inteligentes podem reduzir congestionamentos.</p>
+                <span class="card-action">Descobrir mais +</span>
+              </div>
+              <div class="flip-back">
+                <h3>Cidades responsivas</h3>
+                <p>Dados de fluxo ajudam a ajustar sinais em tempo real, reduzindo paradas, combustível e emissões.</p>
+                <span class="card-action">Voltar ↩</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="flip-card reveal" tabindex="0">
+            <div class="flip-card-inner">
+              <div class="flip-front">
+                <span class="card-number">10</span><span class="card-icon">🌊</span>
+                <h3>O oceano regula</h3>
+                <p>Os oceanos ajudam a equilibrar o clima do planeta.</p>
+                <span class="card-action">Descobrir mais +</span>
+              </div>
+              <div class="flip-back">
+                <h3>O oceano regula</h3>
+                <p>Eles armazenam calor, movimentam correntes e participam ativamente do ciclo do carbono.</p>
+                <span class="card-action">Voltar ↩</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- DICAS SUSTENTÁVEIS -->
+    <section class="section section-dark" id="dicas">
+      <div class="container">
+        <div class="section-heading light-heading reveal">
+          <span class="section-kicker">Comece hoje</span>
+          <h2>15 atitudes possíveis.<br><em>Um impacto coletivo.</em></h2>
+          <p>
+            Marque as atitudes que você já pratica. Seu progresso fica salvo enquanto
+            a página estiver aberta.
+          </p>
+        </div>
+
+        <div class="progress-panel reveal">
+          <div>
+            <span>Seu progresso sustentável</span>
+            <strong id="tips-progress-text">0 de 15 atitudes</strong>
+          </div>
+          <div class="progress-track" aria-label="Progresso das dicas sustentáveis">
+            <span id="tips-progress-bar"></span>
+          </div>
+        </div>
+
+        <div class="tips-grid">
+          <article class="tip-card reveal">
+            <span class="tip-icon">🚰</span><span class="tip-index">01</span>
+            <h3>Feche a torneira</h3>
+            <p>Evite deixar a água correndo enquanto escova os dentes ou ensaboa a louça.</p>
+            <button class="tip-toggle" type="button" aria-pressed="false">Marcar como praticada</button>
+          </article>
+          <article class="tip-card reveal">
+            <span class="tip-icon">💡</span><span class="tip-index">02</span>
+            <h3>Apague as luzes</h3>
+            <p>Desligue lâmpadas e aparelhos quando não estiver usando o ambiente.</p>
+            <button class="tip-toggle" type="button" aria-pressed="false">Marcar como praticada</button>
+          </article>
+          <article class="tip-card reveal">
+            <span class="tip-icon">🛍️</span><span class="tip-index">03</span>
+            <h3>Use bolsa retornável</h3>
+            <p>Leve sua própria sacola e reduza o uso de embalagens descartáveis.</p>
+            <button class="tip-toggle" type="button" aria-pressed="false">Marcar como praticada</button>
+          </article>
+          <article class="tip-card reveal">
+            <span class="tip-icon">♻️</span><span class="tip-index">04</span>
+            <h3>Separe recicláveis</h3>
+            <p>Mantenha papel, plástico, vidro e metal limpos e separados do lixo orgânico.</p>
+            <button class="tip-toggle" type="button" aria-pressed="false">Marcar como praticada</button>
+          </article>
+          <article class="tip-card reveal">
+            <span class="tip-icon">🥕</span><span class="tip-index">05</span>
+            <h3>Planeje as refeições</h3>
+            <p>Compre apenas o necessário e aproveite integralmente os alimentos.</p>
+            <button class="tip-toggle" type="button" aria-pressed="false">Marcar como praticada</button>
+          </article>
+          <article class="tip-card reveal">
+            <span class="tip-icon">🚲</span><span class="tip-index">06</span>
+            <h3>Troque o carro</h3>
+            <p>Em trajetos curtos, prefira caminhar, pedalar ou usar transporte coletivo.</p>
+            <button class="tip-toggle" type="button" aria-pressed="false">Marcar como praticada</button>
+          </article>
+          <article class="tip-card reveal">
+            <span class="tip-icon">🔌</span><span class="tip-index">07</span>
+            <h3>Retire da tomada</h3>
+            <p>Evite o consumo silencioso de equipamentos em modo de espera.</p>
+            <button class="tip-toggle" type="button" aria-pressed="false">Marcar como praticada</button>
+          </article>
+          <article class="tip-card reveal">
+            <span class="tip-icon">🧴</span><span class="tip-index">08</span>
+            <h3>Prefira refis</h3>
+            <p>Produtos concentrados e embalagens de reposição usam menos material.</p>
+            <button class="tip-toggle" type="button" aria-pressed="false">Marcar como praticada</button>
+          </article>
+          <article class="tip-card reveal">
+            <span class="tip-icon">👕</span><span class="tip-index">09</span>
+            <h3>Consuma com consciência</h3>
+            <p>Cuide, conserte, troque e doe antes de comprar algo novo.</p>
+            <button class="tip-toggle" type="button" aria-pressed="false">Marcar como praticada</button>
+          </article>
+          <article class="tip-card reveal">
+            <span class="tip-icon">🌱</span><span class="tip-index">10</span>
+            <h3>Faça compostagem</h3>
+            <p>Transforme restos vegetais em adubo para vasos, hortas e jardins.</p>
+            <button class="tip-toggle" type="button" aria-pressed="false">Marcar como praticada</button>
+          </article>
+          <article class="tip-card reveal">
+            <span class="tip-icon">🥤</span><span class="tip-index">11</span>
+            <h3>Leve sua garrafa</h3>
+            <p>Uma garrafa reutilizável evita muitos copos e recipientes descartáveis.</p>
+            <button class="tip-toggle" type="button" aria-pressed="false">Marcar como praticada</button>
+          </article>
+          <article class="tip-card reveal">
+            <span class="tip-icon">🖨️</span><span class="tip-index">12</span>
+            <h3>Imprima somente o necessário</h3>
+            <p>Priorize arquivos digitais e use os dois lados do papel.</p>
+            <button class="tip-toggle" type="button" aria-pressed="false">Marcar como praticada</button>
+          </article>
+          <article class="tip-card reveal">
+            <span class="tip-icon">🔋</span><span class="tip-index">13</span>
+            <h3>Descarte eletrônicos certo</h3>
+            <p>Pilhas, baterias e aparelhos devem ir a pontos de coleta específicos.</p>
+            <button class="tip-toggle" type="button" aria-pressed="false">Marcar como praticada</button>
+          </article>
+          <article class="tip-card reveal">
+            <span class="tip-icon">🌿</span><span class="tip-index">14</span>
+            <h3>Cultive espécies locais</h3>
+            <p>Plantas nativas favorecem a biodiversidade e costumam exigir menos manutenção.</p>
+            <button class="tip-toggle" type="button" aria-pressed="false">Marcar como praticada</button>
+          </article>
+          <article class="tip-card reveal">
+            <span class="tip-icon">📣</span><span class="tip-index">15</span>
+            <h3>Compartilhe conhecimento</h3>
+            <p>Boas práticas ganham força quando inspiram familiares, amigos e comunidade.</p>
+            <button class="tip-toggle" type="button" aria-pressed="false">Marcar como praticada</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECNOLOGIAS -->
+    <section class="section section-light" id="tecnologias">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-kicker">Inovação verde</span>
+          <h2>Tecnologias que trabalham<br><em>a favor do planeta.</em></h2>
+          <p>
+            Conheça soluções capazes de produzir energia limpa, economizar recursos,
+            analisar dados ambientais e tornar cidades e campos mais eficientes.
+          </p>
+        </div>
+
+        <div class="tech-tabs reveal" role="tablist" aria-label="Categorias de tecnologias sustentáveis">
+          <button class="tech-filter active" type="button" data-filter="all">Todas</button>
+          <button class="tech-filter" type="button" data-filter="energia">Energia</button>
+          <button class="tech-filter" type="button" data-filter="dados">Dados</button>
+          <button class="tech-filter" type="button" data-filter="cidade">Cidades</button>
+          <button class="tech-filter" type="button" data-filter="campo">Campo</button>
+        </div>
+
+        <div class="tech-grid">
+          <article class="tech-card reveal" data-category="energia">
+            <div class="tech-top"><span>☀️</span><small>Energia</small></div>
+            <h3>Energia Solar</h3>
+            <p>Painéis fotovoltaicos convertem a luz do sol em eletricidade sem emissão direta de poluentes durante a geração.</p>
+            <button class="tech-more" type="button">Como funciona <span>+</span></button>
+            <div class="tech-detail">
+              Células semicondutoras liberam elétrons quando recebem radiação solar, criando corrente elétrica.
+            </div>
+          </article>
+
+          <article class="tech-card reveal" data-category="energia">
+            <div class="tech-top"><span>🌬️</span><small>Energia</small></div>
+            <h3>Energia Eólica</h3>
+            <p>A força dos ventos movimenta turbinas ligadas a geradores, produzindo energia renovável.</p>
+            <button class="tech-more" type="button">Como funciona <span>+</span></button>
+            <div class="tech-detail">
+              As pás capturam a energia cinética do vento e giram um eixo que aciona o gerador elétrico.
+            </div>
+          </article>
+
+          <article class="tech-card reveal" data-category="dados">
+            <div class="tech-top"><span>📡</span><small>Dados</small></div>
+            <h3>IoT Ambiental</h3>
+            <p>Objetos conectados coletam e compartilham dados sobre água, ar, solo, ruído e consumo.</p>
+            <button class="tech-more" type="button">Como funciona <span>+</span></button>
+            <div class="tech-detail">
+              Dispositivos enviam medições para plataformas que permitem acompanhar mudanças quase em tempo real.
+            </div>
+          </article>
+
+          <article class="tech-card reveal" data-category="dados">
+            <div class="tech-top"><span>🧠</span><small>Dados</small></div>
+            <h3>IA para o Meio Ambiente</h3>
+            <p>Algoritmos identificam padrões, preveem riscos e apoiam decisões ambientais mais rápidas.</p>
+            <button class="tech-more" type="button">Como funciona <span>+</span></button>
+            <div class="tech-detail">
+              A IA pode analisar imagens de satélite, prever desmatamento, otimizar energia e classificar resíduos.
+            </div>
+          </article>
+
+          <article class="tech-card reveal" data-category="campo">
+            <div class="tech-top"><span>🚜</span><small>Campo</small></div>
+            <h3>Agricultura de Precisão</h3>
+            <p>Dados de drones, GPS e sensores orientam o uso exato de água, fertilizantes e defensivos.</p>
+            <button class="tech-more" type="button">Como funciona <span>+</span></button>
+            <div class="tech-detail">
+              Mapas detalhados mostram diferenças dentro da plantação e evitam aplicar recursos onde não são necessários.
+            </div>
+          </article>
+
+          <article class="tech-card reveal" data-category="dados">
+            <div class="tech-top"><span>🌡️</span><small>Dados</small></div>
+            <h3>Sensores Inteligentes</h3>
+            <p>Pequenos dispositivos detectam temperatura, umidade, gases, movimento e outros indicadores.</p>
+            <button class="tech-more" type="button">Como funciona <span>+</span></button>
+            <div class="tech-detail">
+              Alertas automáticos ajudam a encontrar vazamentos, desperdícios e condições ambientais perigosas.
+            </div>
+          </article>
+
+          <article class="tech-card reveal" data-category="cidade">
+            <div class="tech-top"><span>🚗</span><small>Cidades</small></div>
+            <h3>Mobilidade Elétrica</h3>
+            <p>Veículos elétricos usam motores mais eficientes e podem ser abastecidos por fontes renováveis.</p>
+            <button class="tech-more" type="button">Como funciona <span>+</span></button>
+            <div class="tech-detail">
+              Baterias armazenam eletricidade para alimentar o motor, reduzindo emissões locais e ruído.
+            </div>
+          </article>
+
+          <article class="tech-card reveal" data-category="cidade">
+            <div class="tech-top"><span>🏙️</span><small>Cidades</small></div>
+            <h3>Smart Cities</h3>
+            <p>Cidades inteligentes usam dados para melhorar mobilidade, iluminação, segurança e gestão de resíduos.</p>
+            <button class="tech-more" type="button">Como funciona <span>+</span></button>
+            <div class="tech-detail">
+              Sistemas integrados adaptam serviços à demanda e ajudam gestores a usar recursos de forma mais eficiente.
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOGO / QUIZ -->
+    <section class="section quiz-section" id="jogo">
+      <div class="container">
+        <div class="quiz-shell reveal">
+          <div class="quiz-side">
+            <span class="section-kicker">Desafio EcoFuturo</span>
+            <h2>Você está pronto para testar seus conhecimentos?</h2>
+            <p>Responda às 20 perguntas de nível de 8º ano, receba feedback imediato e descubra sua pontuação final.</p>
+
+            <div class="quiz-rules">
+              <div><span>20</span><p>perguntas</p></div>
+              <div><span>4</span><p>alternativas</p></div>
+              <div><span>100</span><p>pontos</p></div>
+            </div>
+
+            <div class="quiz-leaf" aria-hidden="true">🌿</div>
+          </div>
+
+          <div class="quiz-main">
+            <!-- Tela inicial do jogo -->
+            <div class="quiz-screen active" id="quiz-start">
+              <span class="quiz-badge">Quiz sustentável • 8º ano</span>
+              <h3>Quanto você sabe sobre sustentabilidade no nível do 8º ano?</h3>
+              <p>Escolha uma alternativa por pergunta. Cada resposta correta vale 5 pontos.</p>
+              <label class="name-field">
+                <span>Seu nome</span>
+                <input type="text" id="player-name" maxlength="30" placeholder="Digite seu nome" required autocomplete="name">
+                <small class="name-error" id="name-error" aria-live="polite"></small>
+              </label>
+              <button class="btn btn-primary btn-full" id="start-quiz" type="button">
+                Começar agora <span>→</span>
+              </button>
+
+              <section class="leaderboard compact-leaderboard" aria-labelledby="start-ranking-title">
+                <div class="leaderboard-heading">
+                  <div>
+                    <span class="leaderboard-kicker">Top 5</span>
+                    <h4 id="start-ranking-title">Ranking dos jogadores</h4>
+                  </div>
+                  <span class="storage-badge">Salvo neste dispositivo</span>
+                </div>
+                <ol class="leaderboard-list" id="start-leaderboard"></ol>
+              </section>
+            </div>
+
+            <!-- Tela de perguntas -->
+            <div class="quiz-screen" id="quiz-question">
+              <div class="quiz-progress-row">
+                <span id="question-counter">Pergunta 1 de 20</span>
+                <strong id="live-score">0 pontos</strong>
+              </div>
+              <div class="quiz-progress">
+                <span id="quiz-progress-bar"></span>
+              </div>
+
+              <h3 id="question-text">Pergunta</h3>
+              <div class="answer-list" id="answer-list"></div>
+
+              <div class="feedback-box" id="feedback-box" aria-live="polite"></div>
+
+              <button class="btn btn-primary btn-full hidden" id="next-question" type="button">
+                Próxima pergunta <span>→</span>
+              </button>
+            </div>
+
+            <!-- Tela final -->
+            <div class="quiz-screen" id="quiz-result">
+              <div class="result-icon" id="result-icon">🏆</div>
+              <span class="quiz-badge">Resultado final</span>
+              <h3 id="result-title">Parabéns!</h3>
+              <p id="result-message"></p>
+
+              <div class="score-circle">
+                <strong id="final-score">0</strong>
+                <span>/ 100 pontos</span>
+              </div>
+
+              <div class="result-summary">
+                <div><strong id="correct-count">0</strong><span>acertos</span></div>
+                <div><strong id="wrong-count">0</strong><span>erros</span></div>
+                <div><strong id="result-percent">0%</strong><span>aproveitamento</span></div>
+              </div>
+
+              <p class="ranking-save-message" id="ranking-save-message" aria-live="polite"></p>
+
+              <section class="leaderboard result-leaderboard" aria-labelledby="result-ranking-title">
+                <div class="leaderboard-heading">
+                  <div>
+                    <span class="leaderboard-kicker">Top 5</span>
+                    <h4 id="result-ranking-title">Ranking atualizado</h4>
+                  </div>
+                  <span class="storage-badge">Ranking local</span>
+                </div>
+                <ol class="leaderboard-list" id="result-leaderboard"></ol>
+              </section>
+
+              <button class="btn btn-primary btn-full" id="restart-quiz" type="button">
+                Novo jogador ↻
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="final-cta">
+      <div class="container final-cta-inner reveal">
+        <div>
+          <span class="section-kicker">O futuro começa agora</span>
+          <h2>Conhecimento inspira.<br>A prática transforma.</h2>
+        </div>
+        <a class="btn btn-light" href="#inicio">Voltar ao início ↑</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand footer-brand" href="#inicio">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64">
+              <path d="M49.7 9.4C34.5 9.8 20.1 16.9 13.4 29.8c-5.3 10.2-2.5 20.7-2.5 20.7s10.4 3 20.6-2.3C44.7 41.3 51.6 26.5 52 11.4c0-1.1-.9-2-2.3-2z"/>
+              <path class="brand-vein" d="M15.1 47.8c8.4-11.3 18.1-19.7 29.2-25.2"/>
+            </svg>
+          </span>
+          <span><strong>EcoFuturo</strong><small>Tecnologia sustentável</small></span>
+        </a>
+        <p>Educação, inovação e atitudes para um planeta mais equilibrado.</p>
+      </div>
+
+      <div>
+        <h3>Navegação</h3>
+        <a href="#sobre">Sobre</a>
+        <a href="#curiosidades">Curiosidades</a>
+        <a href="#dicas">Dicas sustentáveis</a>
+      </div>
+
+      <div>
+        <h3>Projeto</h3>
+        <a href="#tecnologias">Tecnologias</a>
+        <a href="#jogo">Quiz</a>
+        <a href="#topo">Topo da página</a>
+      </div>
+
+      <div>
+        <h3>Fontes dos dados</h3>
+        <p>SINISA 2024, ONU Meio Ambiente e Banco Mundial.</p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© <span id="current-year"></span> EcoFuturo. Projeto educacional.</p>
+      <p>Desenvolvido com responsabilidade ambiental.</p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" type="button" aria-label="Voltar ao topo">↑</button>
+
+ 
+
+  <script src="./script.js" defer></script>
+</body>
+</html>
